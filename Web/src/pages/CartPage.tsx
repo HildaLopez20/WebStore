@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   ArrowLeft,
@@ -24,6 +24,7 @@ function formatPrice(value: number) {
 }
 
 export default function CartPage() {
+  const navigate = useNavigate();
 
   const {
     items,
@@ -306,9 +307,24 @@ export default function CartPage() {
 
               </div>
 
-              <Link to="/" className="cart-button">
-                Seguir comprando <ArrowRight size={19} />
-              </Link>
+              <button
+                type="button"
+                className="cart-button"
+                disabled={
+                  loading ||
+                  Boolean(error) ||
+                  items.length === 0
+                }
+                onClick={() => navigate("/checkout")}
+              >
+                Continuar compra
+                <ArrowRight size={19} />
+              </button>
+
+              <p className="cart-checkout-note">
+                Selecciona tu método de pago
+                en el siguiente paso.
+              </p>
 
               <div className="cart-security">
 

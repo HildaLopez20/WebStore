@@ -170,6 +170,19 @@ export default function App() {
                   <UserRound size={19} />
                   <span>Hola, {user?.first_name || user?.usuario || "Cliente"}</span>
                 </span>
+                {!isAdmin && (
+                  <Link to="/mi-cuenta" className="header-login"><UserRound size={18} /> Mi cuenta</Link>
+                )}
+                {!isAdmin && (
+                  <Link to="/mis-compras" className="header-login">
+                    <ShoppingBag size={18} /> Mis compras
+                  </Link>
+                )}
+                {isAdmin && (
+                  <Link to="/admin" className="header-register">
+                    Panel administrativo
+                  </Link>
+                )}
                 <button type="button" className="header-login" onClick={logout}>
                   <LogOut size={18} /> Cerrar sesión
                 </button>
